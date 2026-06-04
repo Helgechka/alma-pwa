@@ -1,5 +1,6 @@
 import { useCallback } from "react";
-import useToastStore, { ToastType } from "../model/toastStore";
+import useToastStore from "../model/toastStore";
+import type { ToastType } from "../model/toastStore";
 
 /**
  * Хук для работы с тостами

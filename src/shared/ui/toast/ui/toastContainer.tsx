@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/shared/lib/utils";
-import useToastStore, { Toast } from "../model/toastStore";
+import useToastStore from "../model/toastStore";
+import type { Toast } from "../model/toastStore";
 
 const ToastItem: React.FC<{ toast: Toast; onRemove: () => void }> = ({
   toast,
