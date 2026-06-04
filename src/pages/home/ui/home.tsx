@@ -2,7 +2,7 @@ import { useRoom } from "@/feature/enterToRoom/hooks/useRoom";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import Loader from "@/shared/ui/loader/loader";
-
+import { QrCode } from "lucide-react";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
@@ -47,9 +47,9 @@ function HomePage() {
         <div className=" flex flex-row gap-2">
           <Input value={roomCode} onChange={(e) => { setRoomCode(e.target.value) }} placeholder="Введите код комнаты" />
 
-          {/* <Button onClick={() => navigate("/qr-scan")} className="p-0 aspect-square rounded-[20px]" variant={"secondary"}>
-            <QrCode height={30} width={30} color="white"/>
-          </Button> */}
+          <Button onClick={() => navigate("/qr-scan")} className="p-0 aspect-square rounded-[20px] shrink-0" variant={"secondary"}>
+            <QrCode size={22} />
+          </Button>
         </div>
 
         <Input onChange={(e) => { setUsername(e.target.value) }} placeholder="Введите ваше имя" />
