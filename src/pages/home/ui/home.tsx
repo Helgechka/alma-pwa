@@ -45,9 +45,9 @@ function HomePage() {
       <div className=" w-full flex-1 flex flex-col gap-2 px-10">
 
         <div className=" flex flex-row gap-2">
-          <Input value={roomCode} onChange={(e) => { setRoomCode(e.target.value) }} placeholder="Введите код комнаты" />
+          <Input value={roomCode} onChange={(e) => { setRoomCode(e.target.value) }} placeholder="Введите код комнаты" className="flex-1 min-w-0" />
 
-          <Button onClick={() => navigate("/qr-scan")} className="p-0 aspect-square rounded-[20px] shrink-0" variant={"secondary"}>
+          <Button onClick={() => navigate("/qr-scan")} className="p-0 w-[54px] h-[54px] rounded-[20px] shrink-0" variant={"secondary"}>
             <QrCode size={22} />
           </Button>
         </div>
