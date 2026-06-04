@@ -5,20 +5,20 @@ import * as React from "react";
 import { cn } from "@/shared/lib/utils";
 
 const buttonVariants = cva(
-	"inline-flex px-[40px] py-[15px] rounded-full items-center justify-center text-[18px] transition-colors duration-200",
+	"inline-flex px-[40px] py-[15px] rounded-full items-center justify-center text-[18px] font-semibold transition-all duration-200 active:scale-95 select-none",
 	{
 		variants: {
 			variant: {
 				default:
-					"bg-primary text-white active:bg-secondary hover:bg-primary/90",
+					"bg-primary text-white hover:bg-pulpe active:bg-pulpe",
 				destructive:
-					"bg-destructive text-destructive-foreground hover:bg-destructive/90",
+					"bg-red-500 text-white hover:bg-red-600",
 				outline:
-					"border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+					"border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-white",
 				secondary:
-					"bg-secondary text-secondary-foreground hover:bg-secondary/80",
-				ghost: "hover:bg-accent hover:text-accent-foreground",
-				link: "text-primary underline-offset-4 hover:underline",
+					"bg-lightPrimary/60 text-pulpe hover:bg-lightPrimary/90",
+				ghost: "hover:bg-primary/10 text-primary",
+				link: "text-primary underline-offset-4 hover:underline p-0",
 			},
 			size: {
 				default: "",
