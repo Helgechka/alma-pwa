@@ -2,13 +2,12 @@ import { cn } from "@/shared/lib/utils";
 import * as React from "react";
 
 interface InputProps extends React.ComponentProps<"input"> {
-	onImageLoad?: (base64: string) => void; // Новый пропс для обработки base64
+	onImageLoad?: (base64: string) => void;
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
 	({ className, type, onImageLoad, ...props }, ref) => {
 		const handleChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-			// Обработка загрузки изображения
 			if (type === "file" && onImageLoad) {
 				const file = e.target.files?.[0];
 				if (file?.type.startsWith("image/")) {
@@ -31,7 +30,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 			<input
 				type={type}
 				className={cn(
-					" cursor-pointer rounded-[20px] w-full border-[2px] text-[18px] bg-white px-[24px] py-[12px] placeholder:gray border-lightPrimary outline-none focus:border-secondary transition-colors duration-200 disabled:border-gray disabled:text-gray",
+					"cursor-pointer rounded-2xl w-full border-2 text-[16px] font-medium bg-white px-[20px] py-[12px] placeholder:text-gray/60 border-lightPrimary outline-none focus:border-primary focus:bg-white transition-all duration-200 disabled:border-gray/30 disabled:text-gray/50 disabled:cursor-not-allowed",
 					className,
 				)}
 				ref={ref}

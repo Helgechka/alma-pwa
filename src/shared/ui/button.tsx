@@ -5,7 +5,7 @@ import * as React from "react";
 import { cn } from "@/shared/lib/utils";
 
 const buttonVariants = cva(
-	"inline-flex px-[40px] py-[15px] rounded-full items-center justify-center text-[18px] font-semibold transition-all duration-200 active:scale-95 select-none",
+	"inline-flex px-[32px] py-[13px] rounded-full items-center justify-center text-[16px] font-semibold transition-all duration-200 active:scale-95 select-none",
 	{
 		variants: {
 			variant: {
@@ -22,9 +22,9 @@ const buttonVariants = cva(
 			},
 			size: {
 				default: "",
-				sm: "",
-				lg: "",
-				icon: "h-10 w-10",
+				sm: "px-[20px] py-[8px] text-[14px]",
+				lg: "px-[48px] py-[16px] text-[18px]",
+				icon: "h-10 w-10 p-0",
 			},
 		},
 		defaultVariants: {

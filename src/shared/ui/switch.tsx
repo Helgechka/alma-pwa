@@ -1,14 +1,24 @@
-import { useState } from "react";
+import { useEditorStore } from "@/pages/edit-world/model/world-editor-store";
 import { cn } from "../lib/utils";
 
-function SwitchButton(props : {isChecked : boolean}) {
-
-  const [isChecked, setIsChecked] = useState<boolean>(props.isChecked);
+function SwitchButton({ isChecked: initialChecked }: { isChecked: boolean }) {
+  const { setIsPublic } = useEditorStore();
 
   return (
-    // Надо будет доделать доступность
-    <button onClick={() => { setIsChecked(prev => !prev)}} className={ cn(" h-6 w-12 bg-secondary relative rounded-full border-4 border-secondary box-content duration-200 transition-colors", isChecked ? "  bg-primary border-primary" : "")}>
-      <div className={cn(" h-6 w-6 top-0 left-0 absolute bg-gray-200 rounded-full duration-200 transition-all right-auto", isChecked ? "left-6" : "")}/>
+    <button
+      type="button"
+      onClick={() => setIsPublic(!initialChecked)}
+      className={cn(
+        "relative h-7 w-14 rounded-full transition-colors duration-200 shrink-0",
+        initialChecked ? "bg-primary" : "bg-lightPrimary/60"
+      )}
+    >
+      <div
+        className={cn(
+          "absolute top-0.5 h-6 w-6 rounded-full bg-white transition-all duration-200",
+          initialChecked ? "left-[calc(100%-26px)]" : "left-0.5"
+        )}
+      />
     </button>
   );
 }

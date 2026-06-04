@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/shared/lib/utils";
-import useToastStore, { type Toast } from "../model/toastStore";
+import useToastStore, { Toast } from "../model/toastStore";
 
 const ToastItem: React.FC<{ toast: Toast; onRemove: () => void }> = ({
   toast,
@@ -37,7 +37,7 @@ const ToastItem: React.FC<{ toast: Toast; onRemove: () => void }> = ({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 20, scale: 0.8 }}
       className={cn(
-        "p-4 rounded-lg shadow-lg text-white mb-2 flex items-center justify-between",
+        "px-4 py-3 rounded-2xl text-white mb-2 flex items-center justify-between text-sm font-medium border border-white/20",
         getToastStyles()
       )}
     >
