@@ -26,9 +26,9 @@ jobs:
           push: true
           tags: cr.selcloud.ru/alma/alma-pwa:latest
           build-args: |
-            VITE_API_URL=${{{{ secrets.VITE_API_URL }}}}
-            VITE_SOCKET_URL=${{{{ secrets.VITE_SOCKET_URL }}}}
-            VITE_SOCKET_PATH=${{{{ secrets.VITE_SOCKET_PATH }}}}
+            VITE_API_URL=${{ secrets.VITE_API_URL }}
+            VITE_SOCKET_URL=${{ secrets.VITE_SOCKET_URL }}
+            VITE_SOCKET_PATH=${{ secrets.VITE_SOCKET_PATH }}
 
       - name: Deploy to server
         run: |
