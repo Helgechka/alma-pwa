@@ -2,52 +2,38 @@ name: Deploy
 
 on:
   push:
-    branches:
-      - master
-  pull_request:
-    branches:
-      - master
+    branches: [master]
+  workflow_dispatch:
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
-      - name: Log in to Yandex Container Registry
-        uses: docker/login-action@v2
+      - name: Log in to Selectel Container Registry
+        uses: docker/login-action@v3
         with:
-          registry: cr.yandex
-          username: oauth
-          password: ${{ secrets.YANDEX_CLOUD_KEY }}
+          registry: cr.selcloud.ru
+          username: ${{ secrets.CR_USERNAME }}
+          password: ${{ secrets.CR_PASSWORD }}
 
-      - name: Build Docker image
-        run: |
-          docker build -t ${{ secrets.REGISTRY_URL }} .
-          
-      - name: Push Docker image to Yandex Container Registry
-        run: |
-          docker push ${{ secrets.REGISTRY_URL }}
+      - name: Build and push
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: cr.selcloud.ru/1ecc933d-bd80-49ae-9729-c905c98afdd3/alma-pwa:latest
+          build-args: |
+            VITE_API_URL=${{ secrets.VITE_API_URL }}
+            VITE_SOCKET_URL=${{ secrets.VITE_SOCKET_URL }}
+            VITE_SOCKET_PATH=${{ secrets.VITE_SOCKET_PATH }}
 
-      - name: Create SSH key file
+      - name: Deploy to server
         run: |
           echo "${{ secrets.SERVER_SSH_KEY }}" > server_key.pem
           chmod 600 server_key.pem
-
-      - name: SSH into server and deploy
-        run: |
-          ssh -o StrictHostKeyChecking=no -i server_key.pem root@${{ secrets.SERVER_IP }} "cd /home && \
-            docker compose pull && \
-            docker compose down && \
-            docker compose up -d && \
-            docker system prune -f"
-
-        
-
-
-
-
-
-
+          ssh -o StrictHostKeyChecking=no -i server_key.pem root@${{ secrets.SERVER_IP }} \
+            "docker login cr.selcloud.ru -u ${{ secrets.CR_USERNAME }} -p ${{ secrets.CR_PASSWORD }} && \
+             cd /home && docker compose pull && docker compose down && docker compose up -d && docker system prune -f"
