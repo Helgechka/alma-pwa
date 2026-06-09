@@ -35,4 +35,4 @@ jobs:
           echo "${{ secrets.SERVER_SSH_KEY }}" > server_key.pem
           chmod 600 server_key.pem
           ssh -o StrictHostKeyChecking=no -i server_key.pem root@${{ secrets.SERVER_IP }} \
-            "docker login cr.selcloud.ru -u ${{ secrets.CR_USERNAME }} -p ${{ secrets.CR_PASSWORD }} && cd /root/alma && docker compose pull && docker compose up -d && docker system prune -f"
+            "docker login cr.selcloud.ru -u ${{ secrets.CR_USERNAME }} -p ${{ secrets.CR_PASSWORD }} && cd /root/alma && docker compose pull student && docker compose up -d --no-deps student"
