@@ -24,11 +24,11 @@ jobs:
         with:
           context: .
           push: true
-          tags: cr.selcloud.ru/1ecc933d-bd80-49ae-9729-c905c98afdd3/alma-pwa:latest
+          tags: cr.selcloud.ru/alma/alma-pwa:latest
           build-args: |
-            VITE_API_URL=${{ secrets.VITE_API_URL }}
-            VITE_SOCKET_URL=${{ secrets.VITE_SOCKET_URL }}
-            VITE_SOCKET_PATH=${{ secrets.VITE_SOCKET_PATH }}
+            VITE_API_URL=${{{{ secrets.VITE_API_URL }}}}
+            VITE_SOCKET_URL=${{{{ secrets.VITE_SOCKET_URL }}}}
+            VITE_SOCKET_PATH=${{{{ secrets.VITE_SOCKET_PATH }}}}
 
       - name: Deploy to server
         run: |
