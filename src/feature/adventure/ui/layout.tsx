@@ -14,8 +14,6 @@ const Layout = () => {
     sendAnswer,
     isFinished,
     score,
-    place,
-    totalPlayers,
     setGameResult,
     resetGame,
   } = useAdventureStore();
@@ -72,9 +70,6 @@ const Layout = () => {
           <div className="w-full max-w-[520px] bg-white rounded-[20px] p-6 sm:p-8 flex flex-col gap-4">
             <div className="text-2xl sm:text-3xl font-bold text-secondary">
               Игра завершена
-            </div>
-            <div className="text-sm sm:text-base text-primary">
-              Ваше место: {place ?? "-"} из {totalPlayers || "-"}
             </div>
             <div className="text-4xl sm:text-5xl font-bold text-primary">
               {score} очков
